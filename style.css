@@ -1,46 +1,123 @@
+* {
+margin: 0;
+box-sizing: border-box;
+}
+
 .character-card {
     border: 1px solid #ccc;
-    margin: 10px;
-    display: inline-block;
     text-align: center;
     width: 200px;
     border-radius: 16px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.character-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+h1 {
+    font-size: 36px;
+    color: #1b2432;
+    margin: 0 0 28px 0;
+    letter-spacing: 1px;
+    border-bottom: 4px solid #ee1515;
+    padding-bottom: 6px;
 }
 
 .id-name-content {
-    background-color: rgb(14, 14, 69);
-    color: aliceblue;
-
+    background-color: #1b2432;
+    color: #ffffff;
+    text-transform: capitalize;
     display: flex;
-    justify-content: space-evenly;
-    align-self: center;
-    padding: 8px;
-    border-radius: 16px 16px 0 0;
+    justify-content: space-between; /* Nummer links, Name rechts */
+    align-items: center;
+    padding: 12px 18px;
+}
+
+.id-name-content h3 {
+    margin: 0; /* Entfernt den zu großen Standard-Abstand */
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .image-content {
-    background-color: yellow;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 12px;
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.12));
+    transition: filter 0.2s ease;
+}
+
+.character-card:hover .image-content {
+    filter: brightness(1.1);
+}
+
+.character-card:hover img {
+    transform: scale(1.07); /* Pokémon zoomt beim Hover leicht heran */
 }
 
 img {
     width: 150px;
     height: 150px;
-    object-fit: cover;
-    padding: 8px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
 }
 
 body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 }
 
-div {
+#pkmCardsContent {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 16px;
+    max-width: 1200px;
 }
+
+.types-content {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.type-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: capitalize;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.normal   { background-color: #A8A77A; }
+.fire     { background-color: #EE8130; }
+.water    { background-color: #6390F0; }
+.electric { background-color: #F7D02C; color: #333; }
+.grass    { background-color: #7AC74C; }
+.ice      { background-color: #96D9D6; color: #333; }
+.fighting { background-color: #C22E28; }
+.poison   { background-color: #A33EA1; }
+.ground   { background-color: #E2BF65; color: #333; }
+.flying   { background-color: #A98FF3; }
+.psychic  { background-color: #F95587; }
+.bug      { background-color: #A6B91A; }
+.rock     { background-color: #B6A136; }
+.ghost    { background-color: #735797; }
+.dragon   { background-color: #6F35FC; }
+.dark     { background-color: #705746; }
+.steel    { background-color: #B7B7CE; color: #333; }
+.fairy    { background-color: #D685AD; }

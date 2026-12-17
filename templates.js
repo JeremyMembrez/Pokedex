@@ -1,5 +1,9 @@
 function getTypesHtml(types) {
-    console.log(types[0].type.name);
+    let typesHtml = "";
+    for (let i = 0; i < types.length; i++) {
+        typesHtml += `<span class="type-badge ${types[i].type.name}">${types[i].type.name}</span>`;
+    }
+    return typesHtml;
 }
 
 function getCardsTemplate(pkmDetails) {
@@ -9,13 +13,12 @@ function getCardsTemplate(pkmDetails) {
                     <h3>#${pkmDetails.id}</h3>
                     <h3>${pkmDetails.name}</h3>
                 </div>
-                <div class="image-content">    
+                <div class="image-content ${pkmDetails.types[0].type.name}">    
                     <img src="${pkmDetails.sprites.other.home.front_shiny}" alt="${pkmDetails.name}">
                 </div>
-                <div>
+                <div class="types-content">
                     ${getTypesHtml(pkmDetails.types)}
                 </div>
             </div>
         `;
 }
-
