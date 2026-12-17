@@ -1,0 +1,46 @@
+.character-card {
+    border: 1px solid #ccc;
+    margin: 10px;
+    display: inline-block;
+    text-align: center;
+    width: 200px;
+    border-radius: 16px;
+}
+
+.id-name-content {
+    background-color: rgb(14, 14, 69);
+    color: aliceblue;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-self: center;
+    padding: 8px;
+    border-radius: 16px 16px 0 0;
+}
+
+.image-content {
+    background-color: yellow;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    padding: 8px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}

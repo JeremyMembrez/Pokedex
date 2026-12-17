@@ -7,8 +7,6 @@ async function getPkmCards() {
     try {
         let response = await fetch("https://pokeapi.co" + "/api/v2/pokemon?limit=20")
         let responseData = await response.json();
-        console.log(response);
-        console.log(responseData);
         return responseData.results; // Gibt das Array mit den 20 Pokémon zurück
     } catch (error) {
         console.log("Server nicht erreichbar!", error);
