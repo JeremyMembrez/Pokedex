@@ -4,6 +4,11 @@ box-sizing: border-box;
 }
 
 .character-card {
+    padding: 0;              
+    font-family: inherit;    
+    font-size: inherit;
+
+
     border: 1px solid #ccc;
     text-align: center;
     width: 200px;
@@ -13,6 +18,11 @@ box-sizing: border-box;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
     transition: transform 0.2s ease;
     cursor: pointer;
+}
+
+.character-card:focus-visible {
+    outline: 3px solid #ee1515;
+    outline-offset: 3px;
 }
 
 .character-card:hover {
@@ -94,14 +104,66 @@ body {
 }
 
 .type-badge {
-    padding: 4px 12px;
-    border-radius: 12px;
-    color: white;
-    font-weight: bold;
-    font-size: 13px;
-    text-transform: capitalize;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
+
+.load-more-btn {
+    margin: 36px 0 24px 0;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background-color: #1b2432;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(27, 36, 50, 0.25);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.load-more-btn:hover {
+    background-color: #ee1515; 
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(238, 21, 21, 0.35);
+}
+
+.load-more-btn:active {
+    transform: translateY(0); /* Drückt sich beim Klicken leicht ein */
+}
+
+.load-more-btn:disabled {
+    background-color: #9aa5b1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.type-badge.normal   { background-image: url('./img/icons/normal.svg'); }
+.type-badge.fire     { background-image: url('./img/icons/fire.svg'); }
+.type-badge.water    { background-image: url('./img/icons/water.svg'); }
+.type-badge.electric { background-image: url('./img/icons/electric.svg'); }
+.type-badge.grass    { background-image: url('./img/icons/grass.svg'); }
+.type-badge.ice      { background-image: url('./img/icons/ice.svg'); }
+.type-badge.fighting { background-image: url('./img/icons/fighting.svg'); }
+.type-badge.poison   { background-image: url('./img/icons/poison.svg'); }
+.type-badge.ground   { background-image: url('./img/icons/ground.svg'); }
+.type-badge.flying   { background-image: url('./img/icons/flying.svg'); }
+.type-badge.psychic  { background-image: url('./img/icons/psychic.svg'); }
+.type-badge.bug      { background-image: url('./img/icons/bug.svg'); }
+.type-badge.rock     { background-image: url('./img/icons/rock.svg'); }
+.type-badge.ghost    { background-image: url('./img/icons/ghost.svg'); }
+.type-badge.dragon   { background-image: url('./img/icons/dragon.svg'); }
+.type-badge.dark     { background-image: url('./img/icons/dark.svg'); }
+.type-badge.steel    { background-image: url('./img/icons/steel.svg'); }
+.type-badge.fairy    { background-image: url('./img/icons/fairy.svg'); }
 
 .normal   { background-color: #A8A77A; }
 .fire     { background-color: #EE8130; }

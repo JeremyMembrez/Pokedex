@@ -1,27 +1,48 @@
+let allPokemon = [];
+console.log(allPokemon);
+
+let offset = 0;
+let limit = 20;
+
 async function init() {
-    let pkmCards = await getPkmCards();
-    renderPkmCards(pkmCards);
+    await getPkmCards();
+    renderPkmCards();
 }
 
 async function getPkmCards() {
     try {
-        let response = await fetch("https://pokeapi.co" + "/api/v2/pokemon?limit=20")
-        let responseData = await response.json();
-        return responseData.results; // Gibt das Array mit den 20 Pokémon zurück
+        let response = await fetch("https://pokeapi.co" + `/api/v2/pokemon?limit=${limit}&offset=${offset}`); //Gibt die ersten 20 Pokemon und speichert diese in response
+        let responseData = await response.json(); //Übersetzt den Text Salat in ein JavaScript Objekt
+        for (let i = 0; i < responseData.results.length; i++) { //durchläuft solange bis alle 20 Einträge da sind
+            let detailResponse = await fetch(responseData.results[i].url); //Schnappt sich den Eintrag und holt sich den kompletten Steckbrief aus der url
+            let pkmDetails = await detailResponse.json(); //Übersetzt den Steckbrief in ein Javascript Objekt
+            allPokemon.push(pkmDetails); //legt den fertigen Steckbrief in mein globales Array allPokemon ab
+        }
     } catch (error) {
         console.log("Server nicht erreichbar!", error);
     }
 }
 
-async function renderPkmCards(cards) {
+function renderPkmCards() {
     let pkmCardsContentRef = document.getElementById("pkmCardsContent");
     pkmCardsContentRef.innerHTML = "";
 
-    for (let i = 0; i < cards.length; i++) {
-        let detailResponse = await fetch(cards[i].url);
-        let pkmDetails = await detailResponse.json();
+    for (let i = 0; i < allPokemon.length; i++) {
 
-        pkmCardsContentRef.innerHTML += getCardsTemplate(pkmDetails);
+        pkmCardsContentRef.innerHTML += getCardsTemplate(allPokemon[i]);
     }
+}
+
+async function loadMorePkm() {
+    let btn = document.getElementById("loadMoreBtn");
+    btn.disabled = true;
+    btn.innerText = "Load...";
+
+    offset += limit;
+    await getPkmCards();
+    renderPkmCards();
+
+    btn.disabled = false;
+    btn.innerText = "Load more"
 }
 
