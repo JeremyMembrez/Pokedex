@@ -1,16 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
-    <script src="templates.js"></script>
-    <title>Pokedex</title>
-</head>
-<body onload="init()">
-    <h1>My Pokedex</h1>
-    <div id="pkmCardsContent"></div>
-    <button class="load-more-btn" id="loadMoreBtn" onclick="loadMorePkm()">Load more</button>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="imprint.html">
+        <script src="script.js"></script>
+        <script src="templates.js"></script>
+        <link rel="icon" type="image/x-icon" href="./img/icons/favicon.png" />
+        <title>Pokedex</title>
+    </head>
+    <body onload="init()">
+        <header>
+            <img src="./img/icons/pokeapi.png" alt="PokeApi Icon">
+            
+            <input type="text" placeholder="Search Pokemon...">
+        </header>
+        <main>
+            <h1 class="headline">My Pokedex</h1>
+            <section class="pokemon-card-section">
+                <ul id="pkmCardsContent"></ul>
+                <button class="load-more-btn" id="loadMoreBtn" onclick="loadMorePkm()" aria-label="Load another 20 Pokémon into the list">Load more</button>
+            </section>
+        </main>
+        <footer>
+            <div class="footer-content">
+                <div class="copyright-position">
+                <img src="/img/icons/copyright-icon.svg" alt="Copyright Image"/> 
+                <p>2026 Pokedex</p>
+                </div>
+                <a href="imprint.html"><p>Imprint</p></a>
+                <p>Cookie Preferences</p>
+            </div>
+        </footer>
+    </body>
 </html>

@@ -8,7 +8,8 @@ function getTypesHtml(types) {
 
 function getCardsTemplate(pkmDetails) {
     return `
-            <button class="character-card">
+        <li>
+            <button class="character-card" aria-label="Open details for Pokémon number ${pkmDetails.id}, ${pkmDetails.name}">
                 <div class="id-name-content">
                     <h3>#${pkmDetails.id}</h3>
                     <h3>${pkmDetails.name}</h3>
@@ -20,5 +21,6 @@ function getCardsTemplate(pkmDetails) {
                     ${getTypesHtml(pkmDetails.types)}
                 </div>
             </button>
+        </li>
         `;
 }
