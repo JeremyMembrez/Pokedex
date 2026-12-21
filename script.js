@@ -57,3 +57,13 @@ function hideLoadingSpinner() {
     document.getElementById("loadingOverlay").classList.add("d-none");
 }
 
+function checkInput() {
+    let searchPkmRef = document.getElementById("searchPkm");
+    let startSearchRef = document.getElementById("startSearch");
+
+    if (searchPkmRef.value.trim().length >= 3) {
+        startSearchRef.disabled = false
+    } else {
+        startSearchRef.disabled = true
+        }
+    }

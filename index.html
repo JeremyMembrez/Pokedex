@@ -13,8 +13,10 @@
     <body onload="init()">
         <header>
             <img src="./img/icons/pokeapi.png" alt="PokeApi Icon" />
-
-            <input type="text" placeholder="Search Pokemon..." />
+            <div>
+                <input id="searchPkm" type="text" placeholder="Search Pokemon..." oninput="checkInput()"/>
+                <button id="startSearch" onclick="FilterAndShowNames()" disabled>start search</button>
+            </div>
         </header>
         <main>
             <h1 class="headline">My Pokedex</h1>
