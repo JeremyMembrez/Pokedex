@@ -10,7 +10,69 @@ header {
     display: flex;
     justify-content: space-around;
     align-items: center;
+}
 
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#searchPkm {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background-color: #283447;
+    color: white;
+    border: 2px solid #3c4d66;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#searchPkm:focus {
+    border-color: #e3350d;
+    box-shadow: 0 0 8px rgba(227, 53, 13, 0.5);
+}
+
+#searchPkm::placeholder {
+    color: #94a3b8;
+}
+
+#startSearch {
+    padding: 10px 18px;
+    border: 2px solid #e3350d;
+    background-color: #e3350d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#startSearch:hover:not(:disabled) {
+    background-color: #c42b08;
+    border-color: #c42b08;
+}
+
+#startSearch:disabled {
+    background-color: #3c4d66;
+    border-color: #3c4d66;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    padding: 10px 18px;
+    background-color: transparent;
+    border: 2px solid #3c4d66;
+    color: #cbd5e1;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+    background-color: #283447;
 }
 
 .character-card {

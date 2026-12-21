@@ -13,10 +13,10 @@
     <body onload="init()">
         <header>
             <img src="./img/icons/pokeapi.png" alt="PokeApi Icon" />
-            <div>
+            <div class="search-container">
                 <input id="searchPkm" type="text" placeholder="Search Pokemon..." oninput="checkInput()"/>
                 <button id="startSearch" onclick="filterAndShowNames()" disabled>start search</button>
-                <button onclick="resetSearch()">Reset</button>
+                <button class="reset-btn" onclick="resetSearch()">Reset</button>
             </div>
         </header>
         <main>
