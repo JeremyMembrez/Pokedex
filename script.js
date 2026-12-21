@@ -10,6 +10,7 @@ async function init() {
 }
 
 async function getPkmCards() {
+    showLoadingSpinner();
     try {
         let response = await fetch("https://pokeapi.co" + `/api/v2/pokemon?limit=${limit}&offset=${offset}`); //Gibt die ersten 20 Pokemon und speichert diese in response
         let responseData = await response.json(); //Übersetzt den Text Salat in ein JavaScript Objekt
@@ -20,6 +21,8 @@ async function getPkmCards() {
         }
     } catch (error) {
         console.log("Server nicht erreichbar!", error);
+    } finally {
+        hideLoadingSpinner();
     }
 }
 
@@ -44,5 +47,13 @@ async function loadMorePkm() {
 
     btn.disabled = false;
     btn.innerText = "Load more"
+}
+
+function showLoadingSpinner() {
+    document.getElementById("loadingOverlay").classList.remove("d-none");
+}
+
+function hideLoadingSpinner() {
+    document.getElementById("loadingOverlay").classList.add("d-none");
 }
 

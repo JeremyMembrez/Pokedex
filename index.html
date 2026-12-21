@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="style.css" />
-        <link rel="stylesheet" href="imprint.html">
+        <link rel="stylesheet" href="imprint.html" />
         <script src="script.js"></script>
         <script src="templates.js"></script>
         <link rel="icon" type="image/x-icon" href="./img/icons/favicon.png" />
@@ -12,9 +12,9 @@
     </head>
     <body onload="init()">
         <header>
-            <img src="./img/icons/pokeapi.png" alt="PokeApi Icon">
-            
-            <input type="text" placeholder="Search Pokemon...">
+            <img src="./img/icons/pokeapi.png" alt="PokeApi Icon" />
+
+            <input type="text" placeholder="Search Pokemon..." />
         </header>
         <main>
             <h1 class="headline">My Pokedex</h1>
@@ -22,12 +22,18 @@
                 <ul id="pkmCardsContent"></ul>
                 <button class="load-more-btn" id="loadMoreBtn" onclick="loadMorePkm()" aria-label="Load another 20 Pokémon into the list">Load more</button>
             </section>
+            <section>
+                <div id="loadingOverlay" class="loading-overlay d-none" role="status" aria-live="polite">
+                    <div class="pokeball-spinner"></div>
+                    <p>...loading</p>
+                </div>
+            </section>
         </main>
         <footer>
             <div class="footer-content">
                 <div class="copyright-position">
-                <img src="/img/icons/copyright-icon.svg" alt="Copyright Image"/> 
-                <p>2026 Pokedex</p>
+                    <img src="/img/icons/copyright-icon.svg" alt="Copyright Image" />
+                    <p>2026 Pokedex</p>
                 </div>
                 <a href="imprint.html"><p>Imprint</p></a>
                 <p>Cookie Preferences</p>
