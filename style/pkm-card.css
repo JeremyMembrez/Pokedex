@@ -134,3 +134,8 @@
     transform: none;
     box-shadow: none;
 }
+
+.load-more-btn:focus-visible {
+    outline: 3px solid #ee1515;
+    outline-offset: 4px;
+}

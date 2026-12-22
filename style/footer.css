@@ -1,7 +1,7 @@
 footer {
     font-size: 18px;
 
-    background-color:#1b2432;
+    background-color: #1b2432;
     height: 128px;
     width: 100%;
 
@@ -14,9 +14,14 @@ footer {
     padding-top: 38px;
 }
 
-footer a {
-    text-decoration: none;
+.link-imprint {
     color: white;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.link-imprint:hover {
+    color: #e3350d;
 }
 
 footer img {
@@ -39,4 +44,17 @@ footer p {
 .footer-content {
     display: flex;
     gap: 72px;
+}
+
+@media screen and (max-width: 768px) {
+    footer {
+        height: auto;
+        padding: 20px 16px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
 }

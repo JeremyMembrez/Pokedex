@@ -5,6 +5,7 @@ header {
     display: flex;
     justify-content: space-around;
     align-items: center;
+    padding: 38px max(calc(50% - 720px), 80px);
 }
 
 header img {
@@ -75,3 +76,22 @@ header img {
 .reset-btn:hover {
     background-color: #283447;
 }
+
+@media screen and (max-width: 768px) {
+    
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .search-container {
+        flex-wrap: wrap;
+        width: 100%;
+
+    }
+
+    #searchPkm { width: 100%; }
+}
+
