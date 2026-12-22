@@ -337,6 +337,20 @@ footer p {
     gap: 72px;
 }
 
+.no-scroll {
+    overflow: hidden;
+}
+
+#pkmDialog {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+}
+
+#pkmDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
 .type-badge.normal   { background-image: url('./img/icons/normal.svg'); }
 .type-badge.fire     { background-image: url('./img/icons/fire.svg'); }
 .type-badge.water    { background-image: url('./img/icons/water.svg'); }

@@ -33,7 +33,7 @@ function renderPkmCards() {
     pkmCardsContentRef.innerHTML = "";
 
     for (let i = 0; i < allPokemon.length; i++) {
-        pkmCardsContentRef.innerHTML += getCardsTemplate(allPokemon[i]);
+        pkmCardsContentRef.innerHTML += getCardsTemplate(allPokemon[i], i);
     }
 }
 
@@ -64,7 +64,7 @@ function checkInput() {
 
     if (searchPkmRef.value.trim().length >= 3) {
         startSearchRef.disabled = false;
-    } else if (searchPkmRef.value.trim().length === 0) { 
+    } else if (searchPkmRef.value.trim().length === 0) {
         startSearchRef.disabled = true;
         renderPkmCards();
         document.getElementById("loadMoreBtn").classList.remove("d-none");
@@ -98,7 +98,8 @@ function showFilterNames() {
     } else {
         pkmCardsContentRef.innerHTML = "";
         for (let i = 0; i < filteredPokemon.length; i++) {
-            pkmCardsContentRef.innerHTML += getCardsTemplate(filteredPokemon[i]);
+            let realIndex = allPokemon.indexOf(filteredPokemon[i]);
+            pkmCardsContentRef.innerHTML += getCardsTemplate(filteredPokemon[i], realIndex);
         }
     }
 }
@@ -109,4 +110,38 @@ function resetSearch() {
     checkInput();
 }
 
+function openDialog(index) {
+    let dialogRef = document.getElementById("pkmDialog");
+    dialogRef.innerHTML = getDialogTemplate(allPokemon[index], index);
+    dialogRef.showModal();
+    document.body.classList.add("no-scroll");
+}
 
+function closeDialog() {
+    let dialogRef = document.getElementById("pkmDialog");
+    dialogRef.close();
+    document.body.classList.remove("no-scroll");
+}
+
+function closeDialogOnBackdrop(event) {
+    let dialogRef = document.getElementById("pkmDialog");
+    if (event.target === dialogRef) {
+        closeDialog();
+    }
+}
+
+function nextPokemon(index) {
+    let nextIndex = index + 1;
+    if (nextIndex >= allPokemon.length) {
+        nextIndex = 0;
+    } 
+    openDialog(nextIndex);
+}
+
+function prevPokemon(index) {
+    let prevIndex = index - 1;
+    if (prevIndex < 0) {
+        prevIndex = allPokemon.length - 1;
+    } 
+    openDialog(prevIndex);
+}
