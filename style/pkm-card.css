@@ -1,0 +1,136 @@
+.character-card {
+    padding: 0;              
+    font-family: inherit;    
+    font-size: inherit;
+
+
+    border: 1px solid #ccc;
+    text-align: center;
+    width: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.character-card:focus-visible {
+    outline: 3px solid #ee1515;
+    outline-offset: 3px;
+}
+
+.character-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.id-name-content {
+    background-color: #1b2432;
+    color: #ffffff;
+    text-transform: capitalize;
+    display: flex;
+    justify-content: space-between; /* Nummer links, Name rechts */
+    align-items: center;
+    padding: 12px 18px;
+}
+
+.id-name-content h3 {
+    margin: 0; /* Entfernt den zu großen Standard-Abstand */
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.image-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.12));
+    transition: filter 0.2s ease;
+}
+
+.character-card:hover .image-content {
+    filter: brightness(1.1);
+}
+
+.character-card:hover img {
+    transform: scale(1.07); /* Pokémon zoomt beim Hover leicht heran */
+}
+
+.image-content img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.pokemon-card-section {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#pkmCardsContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-width: 1200px;
+
+    list-style: none;
+    padding: 0;
+}
+
+.types-content {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.type-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.load-more-btn {
+    margin: 36px 0 24px 0;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background-color: #1b2432;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(27, 36, 50, 0.25);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.load-more-btn:hover {
+    background-color: #ee1515; 
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(238, 21, 21, 0.35);
+}
+
+.load-more-btn:active {
+    transform: translateY(0); /* Drückt sich beim Klicken leicht ein */
+}
+
+.load-more-btn:disabled {
+    background-color: #9aa5b1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

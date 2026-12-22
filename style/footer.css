@@ -1,0 +1,42 @@
+footer {
+    font-size: 18px;
+
+    background-color:#1b2432;
+    height: 128px;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 3px;
+    padding: 38px max(calc(50% - 720px), 80px);
+    padding-top: 38px;
+}
+
+footer a {
+    text-decoration: none;
+    color: white;
+}
+
+footer img {
+    height: 20px;
+    width: 20px;
+    margin-top: 4px;
+}
+
+.copyright-position {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+footer p {
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    gap: 72px;
+}

@@ -120,7 +120,7 @@ function openDialog(index) {
 function closeDialog() {
     let dialogRef = document.getElementById("pkmDialog");
     dialogRef.close();
-    document.body.classList.remove("no-scroll");
+    removeScrollLock();
 }
 
 function closeDialogOnBackdrop(event) {
@@ -144,4 +144,8 @@ function prevPokemon(index) {
         prevIndex = allPokemon.length - 1;
     } 
     openDialog(prevIndex);
+}
+
+function removeScrollLock() {
+    document.body.classList.remove("no-scroll");
 }
